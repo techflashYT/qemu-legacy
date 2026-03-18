@@ -596,7 +596,7 @@ err:
 static int inet_parse_flag(const char *flagname, const char *optstr, bool *val,
                            Error **errp)
 {
-    char *end;
+    const char *end;
     size_t len;
 
     end = strstr(optstr, ",");
@@ -622,12 +622,11 @@ static int inet_parse_flag(const char *flagname, const char *optstr, bool *val,
 
 int inet_parse(InetSocketAddress *addr, const char *str, Error **errp)
 {
-    const char *optstr, *h;
+    const char *optstr, *h, *begin;
     char host[65];
     char port[33];
     int to;
     int pos;
-    char *begin;
 
     memset(addr, 0, sizeof(*addr));
 

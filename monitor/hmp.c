@@ -580,7 +580,8 @@ static const char *get_command_name(const char *cmdline,
 static char *key_get_info(const char *type, char **key)
 {
     size_t len;
-    char *p, *str;
+    const char *p;
+    char *str;
 
     if (*type == ',') {
         type++;
@@ -598,7 +599,8 @@ static char *key_get_info(const char *type, char **key)
     str[len] = '\0';
 
     *key = str;
-    return ++p;
+    // Legacy-FIXME: hope this doesn't break anything
+    return (char *)++p;
 }
 
 static int default_fmt_format = 'x';

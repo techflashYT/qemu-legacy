@@ -217,9 +217,10 @@ endforeach
 # 2s-complement style results. (Both clang and gcc agree that it
 # provides these semantics.)
 
+# Legacy-FIXME: Make some warnings a bit less strict here
 qemu_common_flags = [
   '-D_GNU_SOURCE', '-D_FILE_OFFSET_BITS=64', '-D_LARGEFILE_SOURCE',
-  '-fno-strict-aliasing', '-fno-common', '-fwrapv' ]
+  '-fno-strict-aliasing', '-fno-common', '-fwrapv', '-Wno-error=deprecated-declarations' ]
 qemu_cflags = []
 qemu_ldflags = []
 
